@@ -1,0 +1,78 @@
+export const projects = [
+  {
+    id: 1,
+    tag: 'UVM TESTBENCH',
+    tagColor: '#00E5FF',
+    title: 'Async FIFO Verification',
+    description: 'Full UVM environment with constrained-random stimulus for CDC-safe async FIFO across independent clock domains.',
+    metrics: {
+      label1: 'Coverage', value1: '93%',
+      label2: 'Assertions', value2: '47',
+      label3: 'Tests', value3: '120+',
+    },
+    tools: ['VCS', 'UVM', 'SystemVerilog', 'SVA'],
+    github: '#',
+    report: '#',
+    coverageNum: 93,
+  },
+  {
+    id: 2,
+    tag: 'PROTOCOL VERIFICATION',
+    tagColor: '#FFB347',
+    title: 'AXI4 Interconnect Verification',
+    description: 'AXI4 master/slave BFM-based testbench verifying full protocol compliance across burst, outstanding, and error transactions.',
+    metrics: {
+      label1: 'Coverage', value1: '94%',
+      label2: 'Checks', value2: '200+',
+      label3: 'Scenarios', value3: '85',
+    },
+    tools: ['VCS', 'Verdi', 'UVM', 'AXI4'],
+    github: '#',
+    report: '#',
+    coverageNum: 94,
+  },
+  {
+    id: 3,
+    tag: 'PROCESSOR VERIFICATION',
+    tagColor: '#00FF88',
+    title: 'RISC-V CPU Verification',
+    description: 'Instruction-level SVA concurrent assertions and directed test sequences for full RISC-V RV32I pipeline stage coverage.',
+    metrics: {
+      label1: 'Assertions', value1: '35+',
+      label2: 'Coverage', value2: 'TBD',
+      label3: 'Tests', value3: '60+',
+    },
+    tools: ['VCS', 'SystemVerilog', 'SVA', 'Python'],
+    github: '#',
+    report: '#',
+    coverageNum: 0,
+  },
+];
+
+export const coverageRows = [
+  { test: 'fifo_write_read_basic',    type: 'Functional', target: '90%', achieved: '96%', pass: true },
+  { test: 'fifo_full_empty_boundary', type: 'Functional', target: '90%', achieved: '93%', pass: true },
+  { test: 'fifo_overflow_underflow',  type: 'Structural', target: '85%', achieved: '88%', pass: true },
+  { test: 'axi4_write_burst_incr',    type: 'Functional', target: '90%', achieved: '94%', pass: true },
+  { test: 'axi4_outstanding_txns',    type: 'Protocol',   target: '90%', achieved: '91%', pass: true },
+  { test: 'axi4_error_response',      type: 'Functional', target: '85%', achieved: '78%', pass: false },
+  { test: 'riscv_alu_ops',            type: 'Functional', target: '90%', achieved: 'TBD', pass: null },
+  { test: 'riscv_branch_taken',       type: 'Functional', target: '90%', achieved: 'TBD', pass: null },
+];
+
+export const uvmLogs = [
+  { level: 'INFO', text: 'UVM_INFO @ 0ns [RNTST] Running test fifo_write_read_basic...' },
+  { level: 'INFO', text: 'UVM_INFO @ 10ns [DRV] Reset deasserted. DUT ready.' },
+  { level: 'INFO', text: 'UVM_INFO @ 25ns [SEQ] Starting write sequence — 128 transactions' },
+  { level: 'PASS', text: 'UVM_INFO @ 340ns [SCB] MATCH: write_data=0xDEAD read_data=0xDEAD ✓' },
+  { level: 'PASS', text: 'UVM_INFO @ 580ns [SCB] MATCH: write_data=0xBEEF read_data=0xBEEF ✓' },
+  { level: 'INFO', text: 'UVM_INFO @ 600ns [COV] functional_cov = 93.2%' },
+  { level: 'PASS', text: 'UVM_INFO @ 601ns [COV] toggle_cov = 88.7%' },
+  { level: 'WARN', text: 'UVM_WARNING @ 610ns [COV] Branch coverage below 90% threshold: 78%' },
+  { level: 'INFO', text: 'UVM_INFO @ 620ns [ENV] Starting AXI4 burst sequence...' },
+  { level: 'PASS', text: 'UVM_INFO @ 890ns [MON] AXI4 WRITE BURST INCR — PASS ✓' },
+  { level: 'PASS', text: 'UVM_INFO @ 920ns [MON] AXI4 READ BURST WRAP — PASS ✓' },
+  { level: 'PASS', text: 'UVM_INFO @ 950ns [SCB] Outstanding transaction check — PASS ✓' },
+  { level: 'INFO', text: 'UVM_INFO @ 1000ns [RNTST] Simulation complete.' },
+  { level: 'PASS', text: '--- UVM TEST PASSED --- Errors: 0 Warnings: 1 ---' },
+];
