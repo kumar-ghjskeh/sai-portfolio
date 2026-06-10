@@ -10,34 +10,34 @@ export default function CoverageTab() {
   const dash = (overall / 100) * circ;
 
   return (
-    <div style={{ display:'grid', gridTemplateColumns:'1fr auto', gap:'40px', alignItems:'start' }}>
+    <div style={{ display:'grid', gridTemplateColumns:'1fr auto', gap:'40px', alignItems:'start' }} className="cov-grid">
       <div style={{ overflowX:'auto' }}>
         <table style={{ width:'100%', borderCollapse:'collapse', fontFamily:"'JetBrains Mono',monospace", fontSize:'12px' }}>
           <thead>
-            <tr style={{ borderBottom:'1px solid #1C2A3A' }}>
+            <tr style={{ borderBottom:'1px solid #232329' }}>
               {['Test Name','Type','Target','Achieved','Status'].map(h => (
-                <th key={h} style={{ color:'#00E5FF', textAlign:'left', padding:'10px 12px', fontWeight:600, letterSpacing:'0.05em' }}>{h}</th>
+                <th key={h} style={{ color:'#E8112D', textAlign:'left', padding:'12px', fontWeight:600, letterSpacing:'0.06em', textTransform:'uppercase' }}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {coverageRows.map((row, i) => {
-              const bg = row.pass === true ? 'rgba(0,255,136,0.05)'
-                : row.pass === false ? 'rgba(255,69,96,0.05)'
+              const bg = row.pass === true ? 'rgba(25,195,125,0.05)'
+                : row.pass === false ? 'rgba(232,17,45,0.05)'
                 : 'transparent';
               return (
-                <tr key={i} style={{ borderBottom:'1px solid rgba(28,42,58,0.5)', background: bg }}>
-                  <td style={{ padding:'10px 12px', color:'#E8EDF3' }}>{row.test}</td>
-                  <td style={{ padding:'10px 12px', color:'#7A8FA6' }}>{row.type}</td>
-                  <td style={{ padding:'10px 12px', color:'#7A8FA6' }}>{row.target}</td>
-                  <td style={{ padding:'10px 12px', color: row.pass === true ? '#00FF88' : row.pass === false ? '#FF4560' : '#7A8FA6' }}>{row.achieved}</td>
-                  <td style={{ padding:'10px 12px' }}>
+                <tr key={i} style={{ borderBottom:'1px solid rgba(35,35,41,0.6)', background: bg }}>
+                  <td style={{ padding:'12px', color:'#F2F2EE' }}>{row.test}</td>
+                  <td style={{ padding:'12px', color:'#8A8A93' }}>{row.type}</td>
+                  <td style={{ padding:'12px', color:'#8A8A93' }}>{row.target}</td>
+                  <td style={{ padding:'12px', color: row.pass === true ? '#19C37D' : row.pass === false ? '#E8112D' : '#8A8A93' }}>{row.achieved}</td>
+                  <td style={{ padding:'12px' }}>
                     <span style={{
-                      padding:'2px 10px', borderRadius:'3px', fontSize:'10px', fontWeight:600,
-                      background: row.pass === true ? 'rgba(0,255,136,0.15)' : row.pass === false ? 'rgba(255,69,96,0.15)' : 'rgba(122,143,166,0.1)',
-                      color: row.pass === true ? '#00FF88' : row.pass === false ? '#FF4560' : '#7A8FA6',
+                      padding:'3px 11px', borderRadius:'2px', fontSize:'10px', fontWeight:600, letterSpacing:'0.05em',
+                      background: row.pass === true ? 'rgba(25,195,125,0.14)' : row.pass === false ? 'rgba(232,17,45,0.14)' : 'rgba(138,138,147,0.1)',
+                      color: row.pass === true ? '#19C37D' : row.pass === false ? '#E8112D' : '#8A8A93',
                     }}>
-                      {row.pass === true ? 'PASS' : row.pass === false ? 'WARN' : 'PENDING'}
+                      {row.pass === true ? 'PASS' : row.pass === false ? 'BELOW' : 'PENDING'}
                     </span>
                   </td>
                 </tr>
@@ -47,17 +47,18 @@ export default function CoverageTab() {
         </table>
       </div>
 
-      <div style={{ textAlign:'center', minWidth:'120px' }}>
-        <svg width="100" height="100" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="40" fill="none" stroke="#1C2A3A" strokeWidth="8"/>
-          <circle cx="50" cy="50" r="40" fill="none" stroke="#00E5FF" strokeWidth="8"
+      <div style={{ textAlign:'center', minWidth:'140px' }}>
+        <svg width="120" height="120" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#232329" strokeWidth="7"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#19C37D" strokeWidth="7"
             strokeDasharray={`${dash} ${circ - dash}`} strokeDashoffset={circ * 0.25}
-            strokeLinecap="round" style={{ filter:'drop-shadow(0 0 6px rgba(0,229,255,0.5))', transition:'stroke-dasharray 1s ease' }}/>
-          <text x="50" y="54" textAnchor="middle" fill="#00E5FF" fontSize="18"
-            fontFamily="'Roboto Mono',monospace" fontWeight="600">{overall}%</text>
+            strokeLinecap="round" style={{ filter:'drop-shadow(0 0 6px rgba(25,195,125,0.5))', transition:'stroke-dasharray 1s ease' }}/>
+          <text x="50" y="54" textAnchor="middle" fill="#F2F2EE" fontSize="18"
+            fontFamily="'Anton',sans-serif">{overall}%</text>
         </svg>
-        <div style={{ fontFamily:"'JetBrains Mono',monospace", fontSize:'11px', color:'#7A8FA6', marginTop:'8px' }}>Overall</div>
+        <div style={{ fontFamily:"'JetBrains Mono',monospace", fontSize:'11px', color:'#8A8A93', marginTop:'8px', letterSpacing:'0.08em' }}>OVERALL</div>
       </div>
+      <style>{`@media (max-width: 760px){ .cov-grid { grid-template-columns: 1fr !important; } }`}</style>
     </div>
   );
 }

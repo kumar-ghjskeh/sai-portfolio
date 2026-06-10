@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const navLinks = ['About', 'Projects', 'Reports', 'Skills', 'Contact'];
+const navLinks = ['About', 'Projects', 'Reports', 'Skills', 'Experience', 'Contact'];
 
 export default function Navbar() {
   const [active, setActive] = useState('');
@@ -31,27 +31,29 @@ export default function Navbar() {
       <nav
         ref={navRef}
         style={{
-          position: 'fixed', top: 0, left: 0, right: 0, height: '60px',
-          background: 'rgba(8,11,18,0.85)', backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid rgba(0,229,255,0.08)',
+          position: 'fixed', top: 0, left: 0, right: 0, height: '64px',
+          background: 'rgba(5,5,6,0.7)', backdropFilter: 'blur(16px)',
+          borderBottom: '1px solid rgba(255,255,255,0.06)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '0 clamp(20px, 5vw, 60px)',
           zIndex: 1000,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        {/* Logo */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '11px' }}>
+          <div style={{
+            width: '30px', height: '30px', background: '#FAFAF7', borderRadius: '3px',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontFamily: "'Anton', sans-serif", fontSize: '17px', color: '#0A0A0C',
+          }}>S</div>
           <span style={{
-            fontFamily: "'Orbitron', sans-serif", fontWeight: 800,
-            fontSize: '20px', color: '#00E5FF', letterSpacing: '0.05em',
-          }}>ST</span>
-          <svg width="24" height="12" viewBox="0 0 24 12">
-            <line x1="0" y1="6" x2="6" y2="6" stroke="#00E5FF" strokeWidth="0.8" opacity="0.4"/>
-            <rect x="6" y="2" width="12" height="8" rx="1" stroke="#00E5FF" strokeWidth="0.8" fill="none" opacity="0.4"/>
-            <line x1="18" y1="6" x2="24" y2="6" stroke="#00E5FF" strokeWidth="0.8" opacity="0.4"/>
-          </svg>
+            fontFamily: "'JetBrains Mono', monospace", fontWeight: 600,
+            fontSize: '14px', color: '#F2F2EE', letterSpacing: '0.12em',
+          }}>THOTA<span style={{ color:'#E8112D' }}>_DV</span></span>
         </div>
 
-        <ul style={{ display: 'flex', gap: '36px', listStyle: 'none', margin: 0, padding: 0 }}
+        {/* Desktop nav */}
+        <ul style={{ display: 'flex', gap: '30px', listStyle: 'none', margin: 0, padding: 0 }}
           className="hidden md:flex">
           {navLinks.map((link) => (
             <li key={link}>
@@ -59,22 +61,25 @@ export default function Navbar() {
                 onClick={() => scrollTo(link)}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
-                  fontFamily: "'Inter', sans-serif", fontSize: '13px',
-                  fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase',
-                  color: active === link ? '#00E5FF' : '#7A8FA6',
-                  textShadow: active === link ? '0 0 12px rgba(0,229,255,0.6)' : 'none',
-                  transition: 'color 0.2s, text-shadow 0.2s',
-                  padding: '4px 0',
-                  borderBottom: active === link ? '1px solid #00E5FF' : '1px solid transparent',
+                  fontFamily: "'JetBrains Mono', monospace", fontSize: '12px',
+                  fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase',
+                  color: active === link ? '#F2F2EE' : '#8A8A93',
+                  transition: 'color 0.2s',
+                  padding: '4px 0', position: 'relative',
                 }}
-              >{link}</button>
+              >
+                {active === link && <span style={{ color:'#E8112D', marginRight:'5px' }}>/</span>}
+                {link}
+              </button>
             </li>
           ))}
         </ul>
 
+        {/* Hamburger */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           className="md:hidden"
+          aria-label="Menu"
           style={{
             background: 'none', border: 'none', cursor: 'pointer',
             display: 'flex', flexDirection: 'column', gap: '5px',
@@ -82,9 +87,8 @@ export default function Navbar() {
         >
           {[0,1,2].map((i) => (
             <span key={i} style={{
-              display: 'block', width: '22px', height: '1.5px',
-              background: '#00E5FF', borderRadius: '2px',
-              transition: 'transform 0.3s',
+              display: 'block', width: '22px', height: '2px',
+              background: '#E8112D', borderRadius: '2px',
             }}/>
           ))}
         </button>
@@ -92,15 +96,15 @@ export default function Navbar() {
 
       {menuOpen && (
         <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(8,11,18,0.97)',
+          position: 'fixed', inset: 0, background: 'rgba(5,5,6,0.97)',
           zIndex: 999, display: 'flex', flexDirection: 'column',
-          alignItems: 'center', justifyContent: 'center', gap: '32px',
+          alignItems: 'center', justifyContent: 'center', gap: '28px',
         }}>
           {navLinks.map((link) => (
             <button key={link} onClick={() => scrollTo(link)} style={{
               background: 'none', border: 'none', cursor: 'pointer',
-              fontFamily: "'Orbitron', sans-serif", fontSize: '24px',
-              color: '#E8EDF3', letterSpacing: '0.1em',
+              fontFamily: "'Anton', sans-serif", fontSize: '30px',
+              color: '#F2F2EE', letterSpacing: '0.04em', textTransform: 'uppercase',
             }}>{link}</button>
           ))}
         </div>

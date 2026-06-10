@@ -23,6 +23,12 @@ export default function CircuitBackground() {
       }
     }
 
+    const TRACE_COLORS = [
+      { line: 'rgba(232,17,45,0.06)', dot: 'rgba(232,17,45,0.55)' },  // red
+      { line: 'rgba(255,194,51,0.05)', dot: 'rgba(255,194,51,0.5)' }, // gold
+      { line: 'rgba(27,73,224,0.05)', dot: 'rgba(27,73,224,0.5)' },   // blue
+    ];
+
     function createTrace() {
       const x = Math.random() * canvas.width;
       const y = Math.random() * canvas.height;
@@ -30,7 +36,8 @@ export default function CircuitBackground() {
       const horizontal = Math.random() > 0.5;
       const pulse = Math.random();
       const speed = 0.002 + Math.random() * 0.004;
-      return { x, y, length, horizontal, pulse, speed, branches: [] };
+      const color = TRACE_COLORS[Math.floor(Math.random() * TRACE_COLORS.length)];
+      return { x, y, length, horizontal, pulse, speed, color, branches: [] };
     }
 
     function draw() {
@@ -43,7 +50,7 @@ export default function CircuitBackground() {
         const x2 = tr.horizontal ? tr.x + tr.length : tr.x;
         const y2 = tr.horizontal ? tr.y : tr.y + tr.length;
 
-        ctx.strokeStyle = 'rgba(0, 229, 255, 0.06)';
+        ctx.strokeStyle = tr.color.line;
         ctx.lineWidth = 1;
         ctx.moveTo(tr.x, tr.y);
         ctx.lineTo(x2, y2);
@@ -53,12 +60,12 @@ export default function CircuitBackground() {
         const py = tr.y + (y2 - tr.y) * tr.pulse;
         ctx.beginPath();
         ctx.arc(px, py, 2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0, 229, 255, 0.5)';
+        ctx.fillStyle = tr.color.dot;
         ctx.fill();
 
         ctx.beginPath();
         ctx.arc(tr.x, tr.y, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0, 229, 255, 0.1)';
+        ctx.fillStyle = tr.color.line;
         ctx.fill();
       });
 

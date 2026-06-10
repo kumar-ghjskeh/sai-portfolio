@@ -19,16 +19,17 @@ export default function SkillSphere({ name, position, color, size = 0.3, speed =
   return (
     <group ref={ref}>
       <mesh onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)}>
-        <sphereGeometry args={[1, 16, 16]} />
+        <icosahedronGeometry args={[1, 1]} />
         <meshStandardMaterial
-          color={color} roughness={0.4} metalness={0.6}
-          emissive={color} emissiveIntensity={hovered ? 0.4 : 0.1}
+          color={color} roughness={0.35} metalness={0.7}
+          emissive={color} emissiveIntensity={hovered ? 0.5 : 0.15}
+          flatShading
         />
       </mesh>
       <Text
-        position={[0, 1.4, 0]}
-        fontSize={0.18}
-        color="#E8EDF3"
+        position={[0, 1.5, 0]}
+        fontSize={0.2}
+        color="#FAFAF7"
         anchorX="center"
         anchorY="middle"
       >{name}</Text>
